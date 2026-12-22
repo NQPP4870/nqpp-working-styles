@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISC working style profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column, one screen at a time (intro, block, result). Single dark theme by choice. */
+:root{--ground:#0f1f24;--surface:#17323c;--line:#2d4c57;--text:#f1ede2;--muted:#a9bcc0;--coral:#ff7a59;--brass:#e8c15a;
+--display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.primary{background:var(--coral);color:#1a0f0a;border:0;border-radius:12px;padding:15px 22px;font-weight:600;font-size:18px;min-height:52px;width:100%}
+.primary:disabled{background:var(--line);color:var(--muted);cursor:default}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-height:48px;color:var(--muted)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#intro h1{font-size:clamp(40px,12vw,58px)}
+#intro h1 span{color:var(--coral)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.four div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.four b{font-family:var(--display);font-size:30px;color:var(--brass);display:block;line-height:1}
+.four span{font-size:15px;color:var(--muted)}
+</style>
+<section id="intro" style="display:flex;flex-direction:column;gap:20px">
+  <p class="eyebrow">16 blocks, about 5 minutes</p>
+  <h1>DISC working style. <span>How do you operate?</span></h1>
+  <p class="muted">Each block has four statements. Pick the one that is <strong style="color:var(--text)">most</strong> like you at work and the one that is <strong style="color:var(--text)">least</strong> like you. Answer for how you are, not how you would like to be. Go with your first reaction. There are no right or wrong answers and no good or bad style.</p>
+  <div class="field"><label for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
+  <button class="primary" id="start" type="button">Start</button>
+  <div class="four">
+    <div><b>D</b>Dominance<br><span>Results, pace, control</span></div>
+    <div><b>I</b>Influence<br><span>People, energy, persuasion</span></div>
+    <div><b>S</b>Steadiness<br><span>Stability, patience, support</span></div>
+    <div><b>C</b>Conscientiousness<br><span>Accuracy, standards, analysis</span></div>
+  </div>
+  <p class="muted" style="font-size:14px">This is a home-built questionnaire on the public DISC model. It has not been validated. The result is a starting point for a conversation about working styles.</p>
+</section>
+
+<style>
+.bar{height:6px;background:var(--surface);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .25s}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.row p{flex:1;min-width:0;font-size:16.5px;line-height:1.3}
+.pick{display:flex;gap:6px}
+.pick button{background:none;border:1px solid var(--line);border-radius:10px;min-width:62px;min-height:44px;padding:6px 8px;font-size:14px;font-weight:600;color:var(--muted)}
+.pick button.m[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#1a0f0a}
+.pick button.l[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1a1405}
+</style>
+<section id="quiz" hidden style="display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow" id="count"></p>
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+  </div>
+  <p class="muted">One <strong style="color:var(--coral)">Most</strong> and one <strong style="color:var(--brass)">Least</strong>.</p>
+  <div class="rows" id="rows"></div>
+  <div style="display:flex;gap:10px">
+    <button class="ghost" id="back" type="button">Back</button>
+    <button class="primary" id="next" type="button" disabled>Next</button>
+  </div>
+</section>
+
+<style>
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.hero .big{font-family:var(--display);font-weight:800;font-size:clamp(64px,20vw,96px);line-height:.9;color:var(--coral)}
+.hero h2{font-size:clamp(26px,7.5vw,34px)}
+.tag{color:var(--brass);font-weight:600}
+.block h3{font-family:var(--body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 8px;font-weight:600}
+.block ul{margin:0;padding-left:20px}
+.sc{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:15px}
+.sc .bar{height:10px}
+.sc .bar i{background:var(--brass)}
+.sc.top .bar i{background:var(--coral)}
+.sc span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (max-width:400px){.sc{grid-template-columns:118px 1fr 40px}}
+</style>
+<section id="result" hidden style="display:flex;flex-direction:column;gap:22px">
+  <p class="eyebrow">Your DISC style</p>
+  <div class="hero">
+    <div class="big" id="rCode"></div>
+    <h2 id="rName"></h2>
+    <p class="tag" id="rTag"></p>
+    <p id="rDesc"></p>
+    <p class="muted" id="rBlend"></p>
+  </div>
+  <div class="block"><h3>Your scores</h3><div id="rScores" style="display:flex;flex-direction:column;gap:10px"></div><p class="muted" id="rNote" style="font-size:14px;margin-top:10px"></p></div>
+  <div class="block"><h3>Strengths</h3><ul id="rStr"></ul></div>
+  <div class="block"><h3>Under pressure</h3><p id="rPress"></p></div>
+  <div class="block"><h3>How others should brief you</h3><p id="rBrief"></p></div>
+  <div class="block"><h3>Working with the other styles</h3><ul id="rWith"></ul></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="primary" id="copy" type="button">Copy my result</button>
+    <p class="muted" id="copied" style="font-size:15px">Copy your result and send it back to the person who sent you this.</p>
+    <button class="ghost" id="again" type="button">Take it again</button>
+  </div>
+  <p class="muted" style="font-size:14px">Indicative only. Home-built items on the public DISC model, not a validated instrument.</p>
+</section>
+
+</main>
+<script>
+const S = {
+D:{n:"Dominance",t:"Driven by results, pace and control.",d:"You move fast, decide quickly and say it straight. You are at your best with a hard target and the authority to hit it.",s:["Decisive under pressure","Takes on hard problems","Keeps work moving"],p:"You push harder and get more demanding. Patience drops and you can run over people who need more time.",b:"Lead with the bottom line. Give options and let you decide. Skip the backstory unless asked."},
+I:{n:"Influence",t:"Driven by people, energy and persuasion.",d:"You bring people with you. You think out loud, build relationships quickly and keep a team's spirits up.",s:["Builds rapport fast","Sells an idea well","Lifts team energy"],p:"You talk more and focus less. Detail and follow-through slip, and you may over-promise to keep people happy.",b:"Allow time to talk it through. Be friendly, show who is involved, and follow up in writing with the details."},
+S:{n:"Steadiness",t:"Driven by stability, patience and support.",d:"You are calm, consistent and dependable. You listen well, finish what you start and keep a team working together.",s:["Reliable and consistent","Good listener","Calms tense situations"],p:"You go quiet and go along with things rather than raise a concern. Sudden change unsettles you.",b:"Give notice of change and explain why. Ask for your view directly, then allow time before expecting an answer."},
+C:{n:"Conscientiousness",t:"Driven by accuracy, standards and analysis.",d:"You want it right. You check the facts, follow the process and spot the problem others missed.",s:["High standards","Thorough analysis","Catches errors early"],p:"You get more critical and can stall waiting for more information. You may withdraw to work it out alone.",b:"Bring data and put it in writing. Be specific about the standard required and allow time to check the detail."}
+};
+const WITH = {
+D:{I:"With I styles: they need to talk it through. Give them five minutes before you close the decision.",S:"With S styles: slow down and explain the why. They will not push back in the moment, so ask them directly.",C:"With C styles: bring evidence. They will resist a fast call they cannot check."},
+I:{D:"With D styles: get to the point first, then the story.",S:"With S styles: lower the volume and give them room to speak.",C:"With C styles: put specifics in writing. Enthusiasm alone will not convince them."},
+S:{D:"With D styles: say your concern early and plainly. They read silence as agreement.",I:"With I styles: pin down who is doing what by when.",C:"With C styles: you share a steady pace. Watch that neither of you raises a problem too late."},
+C:{D:"With D styles: give your answer first and the workings second. Offer a confidence level instead of waiting for certainty.",I:"With I styles: accept some looseness. Ask for the one detail you need.",S:"With S styles: soften the critique. They take it personally more than they show."}
+};
+const BLEND = {DI:"Fast and persuasive. You drive hard and bring people along.",DC:"Demanding and exacting. You want it done fast and done right.",DS:"Determined but measured. An uncommon mix of push and patience.",ID:"Energetic and assertive. You win people over, then push for the result.",IS:"Warm and supportive. People come to you easily.",IC:"Outgoing with an eye for quality. You sell an idea and can back it with detail.",SD:"Steady with a firm streak. Patient until something has to be done.",SI:"Friendly and easygoing. You hold a team together.",SC:"Careful and consistent. You are the safe pair of hands.",CD:"Analytical and direct. You form a firm view from the facts and say it.",CI:"Precise but personable. You can explain technical detail to anyone.",CS:"Methodical and calm. You follow the process and finish properly."};
+// each block lists D, I, S, C statements; display order rotates
+const B = [
+["I push for a decision","I get people talking","I keep things steady","I check the facts first"],
+["Direct","Outgoing","Patient","Precise"],
+["I like a hard challenge","I like meeting new people","I like a settled routine","I like clear standards"],
+["When things stall, I take charge","When things stall, I lift the mood","When things stall, I stay calm","When things stall, I look for the cause"],
+["Competitive","Persuasive","Loyal","Careful"],
+["I say what I think, bluntly","I talk ideas through out loud","I listen more than I talk","I think it through before I speak"],
+["Results matter most to me","Being recognised matters most to me","Getting along matters most to me","Getting it right matters most to me"],
+["Impatient with delay","Bored by detail","Unsettled by sudden change","Uneasy with loose ends"],
+["I decide fast","I decide on gut feel","I decide after talking to those affected","I decide after going through the data"],
+["Firm","Enthusiastic","Supportive","Systematic"],
+["I set the pace for the team","I sell the idea to the team","I back the team up","I keep the team's work accurate"],
+["In a conflict, I confront it","In a conflict, I talk people around","In a conflict, I keep the peace","In a conflict, I go back to the facts"],
+["Bold","Sociable","Even-tempered","Thorough"],
+["I want control of the outcome","I want room to be heard","I want time to adjust","I want the detail before I commit"],
+["Under pressure I get more demanding","Under pressure I get more talkative","Under pressure I go quiet","Under pressure I get more critical"],
+["Willing to take risks","Optimistic","Dependable","Cautious"]
+];
+const K = ["D","I","S","C"];
+const $ = id => document.getElementById(id);
+let state = {step:-1, name:"", most:[], least:[]};
+window.claude?.hot?.snapshot(() => state);
+
+function scores(){
+  const s = {D:0,I:0,S:0,C:0};
+  state.most.forEach(k => { if (k) s[k]++; });
+  state.least.forEach(k => { if (k) s[k]--; });
+  const pct = {}; K.forEach(k => pct[k] = Math.round((s[k] + B.length) / (2*B.length) * 100));
+  return pct;
+}
+function drawBlock(){
+  const st = state.step;
+  $("count").textContent = "Block " + (st+1) + " of " + B.length;
+  $("prog").style.width = (st/B.length*100) + "%";
+  $("rows").innerHTML = "";
+  const order = [0,1,2,3].map(i => (i + st) % 4);
+  order.forEach(i => {
+    const k = K[i], row = document.createElement("div"); row.className = "row";
+    const p = document.createElement("p"); p.textContent = B[st][i]; row.appendChild(p);
+    const pick = document.createElement("div"); pick.className = "pick";
+    [["m","Most","most","least"],["l","Least","least","most"]].forEach(([c,label,mine,other]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = c; b.textContent = label;
+      b.setAttribute("aria-pressed", state[mine][st] === k ? "true" : "false");
+      b.setAttribute("aria-label", label + " like me: " + B[st][i]);
+      b.onclick = () => { state[mine][st] = state[mine][st] === k ? null : k; if (state[other][st] === k) state[other][st] = null; drawBlock(); };
+      pick.appendChild(b);
+    });
+    row.appendChild(pick); $("rows").appendChild(row);
+  });
+  $("next").disabled = !(state.most[st] && state.least[st]);
+  $("next").textContent = st === B.length - 1 ? "See my result" : "Next";
+  $("back").hidden = st === 0;
+}
+function drawResult(){
+  const pct = scores(), rank = K.slice().sort((a,b) => pct[b]-pct[a]);
+  const a = rank[0], b = rank[1], two = pct[b] >= 50 && pct[a] - pct[b] <= 20;
+  const code = two ? a + b : a, s = S[a];
+  $("rCode").textContent = code;
+  $("rName").textContent = two ? s.n + " with " + S[b].n : s.n;
+  $("rTag").textContent = s.t; $("rDesc").textContent = s.d;
+  $("rBlend").textContent = two ? BLEND[a+b] : "";
+  $("rScores").innerHTML = K.map(k => '<div class="sc' + (k===a?' top':'') + '"><span>' + k + " " + S[k].n + '</span><div class="bar"><i style="width:' + pct[k] + '%"></i></div><span>' + pct[k] + '%</span></div>').join("");
+  const close = K.filter(k => Math.abs(pct[k]-50) <= 6);
+  $("rNote").textContent = "50% is neutral. Above it, the style shows in how you work. Below it, you tend to avoid it." + (close.length ? " " + close.join(" and ") + (close.length>1?" sit":" sits") + " close to neutral and could move on a retake." : "");
+  $("rStr").innerHTML = s.s.map(x => "<li>" + x + "</li>").join("");
+  $("rPress").textContent = s.p; $("rBrief").textContent = s.b;
+  $("rWith").innerHTML = K.filter(k => k!==a).map(k => "<li>" + WITH[a][k] + "</li>").join("");
+  $("copy").textContent = "Copy my result";
+  return {pct, code};
+}
+function show(){
+  const st = state.step;
+  $("intro").hidden = st !== -1; $("quiz").hidden = st < 0 || st >= B.length; $("result").hidden = st < B.length;
+  if (st >= 0 && st < B.length) drawBlock();
+  if (st >= B.length) drawResult();
+  window.scrollTo(0,0);
+}
+function start(d){
+  if (d && Array.isArray(d.most) && Array.isArray(d.least)) state = {step: d.step ?? -1, name: d.name || "", most: d.most, least: d.least};
+  $("start").onclick = () => { state = {step:0, name:$("name").value.trim(), most:[], least:[]}; show(); };
+  $("back").onclick = () => { state.step -= 1; show(); };
+  $("next").onclick = () => { state.step += 1; show(); };
+  $("again").onclick = () => { state = {step:-1, name:state.name, most:[], least:[]}; show(); };
+  $("copy").onclick = async () => {
+    const r = drawResult(), p = r.pct;
+    const txt = "DISC result" + (state.name ? " for " + state.name : "") + ": " + r.code + ". D " + p.D + "%, I " + p.I + "%, S " + p.S + "%, C " + p.C + "%.";
+    try { await navigator.clipboard.writeText(txt); $("copy").textContent = "Copied"; }
+    catch(e){ $("copied").textContent = txt; $("copy").textContent = "Select the text below and copy it"; }
+  };
+  show();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
