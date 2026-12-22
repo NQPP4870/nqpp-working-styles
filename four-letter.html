@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-
     <p class="muted" id="copied" style="font-size:15px">Copy your result and send it back to the person who sent you this.</p>
     <button class="ghost" id="again" type="button">Take it again</button>
   </div>
-  <p class="muted" style="font-size:14px">Indicative only. A score near 50% means you use both sides, and the letter could change on a retake.</p>
+  <p class="muted" style="font-size:14px">Indicative only. A score near 50% means you use both sides, and the letter could change on a retake. An x in your type means that pair came out exactly even.</p>
 </section>
 
 </main>
@@ -118,7 +118,8 @@ N:"Intuitive: you look for patterns and possibilities. You like new ideas and th
 T:"Thinking: you decide on logic and consistency. You are comfortable giving and getting blunt feedback.",
 F:"Feeling: you decide with people and values in mind. You notice how things land and you protect team harmony.",
 J:"Judging: you like a plan, a list and a finished job. Loose ends bother you.",
-P:"Perceiving: you like to keep options open and adapt as you go. You are comfortable with change."
+P:"Perceiving: you like to keep options open and adapt as you go. You are comfortable with change.",
+x:"you draw on both sides and neither is a clear preference. Which one shows depends on the task."
 };
 var WITH = {
 E:"Talk it through in person. Expect quick verbal reactions, which are not always final answers.",
@@ -128,7 +129,8 @@ N:"Start with the purpose and the big picture. Leave room for their ideas.",
 T:"Be direct and give your reasoning. Do not take a blunt reply personally.",
 F:"Acknowledge the people side first. Give criticism privately and with care.",
 J:"Give clear decisions and deadlines. Avoid late changes where you can.",
-P:"Give the goal and some freedom in how to get there. Agree check-in points instead of a rigid plan."
+P:"Give the goal and some freedom in how to get there. Agree check-in points instead of a rigid plan.",
+x:"no fixed preference here, so ask which approach suits them for the job in front of you."
 };
 var PER = 4, PAGES = Q.length / PER;
 function $(id){ return document.getElementById(id); }
@@ -139,7 +141,8 @@ function scores(){
     var sum = 0;
     Q.forEach(function(q, i){ if (q.d === di && state.ans[i]) sum += (state.ans[i] - 3) * q.s; });
     var first = Math.round(50 + sum / 16 * 50), isFirst = first >= 50;
-    return {letter: isFirst ? dim[0] : dim[1], word: isFirst ? dim[2] : dim[3], pct: isFirst ? first : 100 - first, first:first, dim:dim};
+    var even = first === 50;
+    return {letter: even ? "x" : (isFirst ? dim[0] : dim[1]), word: even ? "Even" : (isFirst ? dim[2] : dim[3]), pct: isFirst ? first : 100 - first, first:first, dim:dim, even:even};
   });
 }
 function drawPage(){
@@ -173,12 +176,13 @@ function drawResult(){
   var close = r.filter(function(x){ return x.pct <= 56; }).map(function(x){ return x.dim[0] + "/" + x.dim[1]; });
   $("rNote").textContent = close.length ? "Close call on " + close.join(" and ") + ". You use both sides there." : "All four preferences are clear.";
   $("rScores").innerHTML = r.map(function(x){
-    return '<div class="sc"><div><span>' + x.dim[2] + '</span><b>' + x.word + ' ' + x.pct + '%</b><span>' + x.dim[3] + '</span></div><div class="bar" style="direction:' + (x.letter === x.dim[0] ? 'ltr' : 'rtl') + '"><i style="width:' + x.pct + '%"></i></div></div>';
+    return '<div class="sc"><div><span>' + x.dim[2] + '</span><b>' + x.word + ' ' + x.pct + '%</b><span>' + x.dim[3] + '</span></div><div class="bar" style="direction:' + (x.letter === x.dim[1] ? 'rtl' : 'ltr') + '"><i style="width:' + x.pct + '%"></i></div></div>';
   }).join("");
-  $("rHow").innerHTML = r.map(function(x){ return "<li>" + HOW[x.letter] + "</li>"; }).join("");
-  $("rWith").innerHTML = r.map(function(x){ return "<li>" + WITH[x.letter] + "</li>"; }).join("");
+  function line(x, map){ return x.even ? "Even between " + x.dim[2] + " and " + x.dim[3] + ": " + map.x : map[x.letter]; }
+  $("rHow").innerHTML = r.map(function(x){ return "<li>" + line(x, HOW) + "</li>"; }).join("");
+  $("rWith").innerHTML = r.map(function(x){ return "<li>" + line(x, WITH) + "</li>"; }).join("");
   $("copy").textContent = "Copy my result";
-  return "Four-letter type result" + (state.name ? " for " + state.name : "") + ": " + code + ". " + r.map(function(x){ return x.word + " " + x.pct + "%"; }).join(", ") + ".";
+  return "Four-letter type result" + (state.name ? " for " + state.name : "") + ": " + code + ". " + r.map(function(x){ return x.even ? x.dim[2] + "/" + x.dim[3] + " even 50%" : x.word + " " + x.pct + "%"; }).join(", ") + ".";
 }
 function show(){
   var st = state.step;
