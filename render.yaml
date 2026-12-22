@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: nqpp-working-styles
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
