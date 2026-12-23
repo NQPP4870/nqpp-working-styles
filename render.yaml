@@ -1,6 +1,17 @@
+# Web service: serves the pages and saves results.
+# GITHUB_TOKEN and ADMIN_KEY are entered in the Render dashboard, never in this file.
 services:
   - type: web
-    name: nqpp-working-styles
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    name: nqpp-working-styles-app
+    runtime: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: RESULTS_REPO
+        value: NQPP4870/nqpp-working-styles-results
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADMIN_KEY
+        sync: false

@@ -1,0 +1,8 @@
+{
+  "name": "nqpp-working-styles",
+  "private": true,
+  "version": "2.0.0",
+  "description": "NQPP working style questionnaires with saved results",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}

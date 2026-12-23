@@ -6,70 +6,28 @@
 <title>Four-letter type questionnaire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--ground:#0f1f24;--surface:#17323c;--line:#2d4c57;--text:#f1ede2;--muted:#a9bcc0;--coral:#ff7a59;--brass:#e8c15a;
---display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--ground);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.5}
-main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
-h1,h2{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-p{margin:0}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.primary{background:var(--coral);color:#1a0f0a;border:0;border-radius:12px;padding:15px 22px;font-weight:600;font-size:18px;min-height:52px;width:100%}
-.primary:disabled{background:var(--line);color:var(--muted);cursor:default}
-.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-height:48px;color:var(--muted)}
-.muted{color:var(--muted)}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600}
-.field{display:flex;flex-direction:column;gap:6px}
-.field input{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
-[hidden]{display:none!important}
-#intro h1{font-size:clamp(38px,11vw,56px)}
-#intro h1 span{color:var(--coral)}
-.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pairs div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;color:var(--muted)}
-.pairs b{font-family:var(--display);font-size:26px;color:var(--brass);display:block;line-height:1.1}
-.bar{height:6px;background:var(--surface);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .25s}
-.items{display:flex;flex-direction:column;gap:12px}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.item p{font-size:17px;line-height:1.35}
-.scale{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.scale span{font-size:12.5px;color:var(--muted);width:58px}
-.scale span:last-child{text-align:right}
-.scale button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;padding:0;flex:none}
-.scale button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral)}
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
-.hero .big{font-family:var(--display);font-weight:800;font-size:clamp(64px,20vw,96px);line-height:.9;color:var(--coral);letter-spacing:.02em}
-.block h3{font-family:var(--body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 8px;font-weight:600}
-.block ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.sc{display:flex;flex-direction:column;gap:5px;font-size:15px}
-.sc div:first-child{display:flex;justify-content:space-between}
-.sc .bar{height:10px}
-.sc b{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
 
-<section id="intro" style="display:flex;flex-direction:column;gap:20px">
-  <p class="eyebrow">32 statements, about 6 minutes</p>
+<section id="intro">
+  <p class="eyebrow">48 statements, about 8 minutes</p>
   <h1>Four-letter type. <span>How do you prefer to work?</span></h1>
   <p class="muted">Rate each statement from disagree to agree. Answer for how you are at work, not how you would like to be. There are no right or wrong answers and no good or bad result.</p>
   <div class="field"><label for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
-  <button class="primary" id="start" type="button">Start</button>
-  <div class="pairs">
+  <label class="check" for="consent"><input id="consent" type="checkbox" checked><span>Save my name and result so the directors of NQ Project Partners can see it. It is used to understand how people prefer to work. It is not used on its own to make an employment decision. Untick this to keep your result to yourself.</span></label>
+  <button class="primary" id="start" type="button" disabled>Start</button>
+  <div class="grid2">
     <div><b>E or I</b>Extraverted or Introverted</div>
     <div><b>S or N</b>Sensing or Intuitive</div>
     <div><b>T or F</b>Thinking or Feeling</div>
     <div><b>J or P</b>Judging or Perceiving</div>
   </div>
-  <p class="muted" style="font-size:14px">This uses the same four letter pairs as Myers-Briggs. It is a home-built questionnaire, not the official instrument, and has not been validated. The result is a starting point for a conversation about working styles.</p>
+  <p class="muted small">This uses the same four letter pairs as Myers-Briggs. It is a home-built questionnaire, not the official instrument, and has not been validated. The result is a starting point for a conversation about working styles.</p>
 </section>
 
-<section id="quiz" hidden style="display:flex;flex-direction:column;gap:18px">
+<section id="quiz" hidden>
   <div style="display:flex;flex-direction:column;gap:8px">
     <p class="eyebrow" id="count"></p>
     <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -81,35 +39,42 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-
   </div>
 </section>
 
-<section id="result" hidden style="display:flex;flex-direction:column;gap:22px">
+<section id="result" hidden>
   <p class="eyebrow">Your four-letter type</p>
   <div class="hero">
     <div class="big" id="rCode"></div>
     <p class="muted" id="rNote"></p>
   </div>
-  <div class="block"><h3>Your scores</h3><div id="rScores" style="display:flex;flex-direction:column;gap:14px"></div></div>
+  <p class="status" id="saveStatus" role="status"></p>
+  <div class="block"><h3>Your scores</h3><div class="scores" id="rScores"></div></div>
   <div class="block"><h3>How you prefer to work</h3><ul id="rHow"></ul></div>
   <div class="block"><h3>How others can work well with you</h3><ul id="rWith"></ul></div>
+  <div class="block"><h3>Answer check</h3><p id="rCheck"></p></div>
   <div style="display:flex;flex-direction:column;gap:10px">
     <button class="primary" id="copy" type="button">Copy my result</button>
-    <p class="muted" id="copied" style="font-size:15px">Copy your result and send it back to the person who sent you this.</p>
+    <p class="muted small" id="copied"></p>
     <button class="ghost" id="again" type="button">Take it again</button>
   </div>
-  <p class="muted" style="font-size:14px">Indicative only. A score near 50% means you use both sides, and the letter could change on a retake. An x in your type means that pair came out exactly even.</p>
+  <p class="muted small">Indicative only. A score near 50% means you use both sides, and the letter could change on a retake. An x in your type means that pair came out exactly even.</p>
 </section>
 
 </main>
+<script src="common.js"></script>
 <script>
+var $ = WS.$;
 var D = [["E","I","Extraverted","Introverted"],["S","N","Sensing","Intuitive"],["T","F","Thinking","Feeling"],["J","P","Judging","Perceiving"]];
-// [statement, +1 if agreeing points to the first letter of the pair, -1 for the second]
+// [statement, +1 if agreeing points to the first letter of the pair, -1 for the second]. Twelve per pair, six each way.
 var SETS = [
-[["I get energy from being around people",1],["I would rather work a problem through alone before discussing it",-1],["I speak up early in meetings",1],["After a full day with people I need time to myself",-1],["I make new contacts easily",1],["I prefer a few close working relationships to a wide network",-1],["I think best by talking it out",1],["I keep my thoughts to myself until asked",-1]],
-[["I trust experience more than theory",1],["I am drawn to new ideas even when the current way works",-1],["I focus on the facts in front of me",1],["I look for the pattern behind the details",-1],["I prefer clear, step by step instructions",1],["I often think about how things could be done differently in future",-1],["I notice details other people miss",1],["I get bored with routine and look for a new angle",-1]],
-[["I decide with logic, even if someone will be unhappy",1],["I consider how a decision will affect people before anything else",-1],["I would rather be right than liked",1],["Keeping harmony in the team matters a lot to me",-1],["I find it easy to give blunt feedback",1],["I can tell how others feel without being told",-1],["Fair means the same rules for everyone",1],["Fair means taking each person's circumstances into account",-1]],
-[["I like to have a plan and stick to it",1],["I like to keep my options open",-1],["I finish tasks well before the deadline",1],["I do my best work close to the deadline",-1],["Unfinished tasks bother me",1],["I am comfortable changing direction at short notice",-1],["I keep lists and work through them",1],["I prefer to work it out as I go",-1]]
+[["I get energy from being around people",1],["I would rather work a problem through alone before discussing it",-1],["I speak up early in meetings",1],["After a full day with people I need time to myself",-1],["I make new contacts easily",1],["I prefer a few close working relationships to a wide network",-1],["I think best by talking it out",1],["I keep my thoughts to myself until asked",-1],["I am comfortable being the centre of attention",1],["I would rather write a message than make a phone call",-1],["I start conversations with people I do not know",1],["A quiet day working on my own is a good day",-1]],
+[["I trust experience more than theory",1],["I am drawn to new ideas even when the current way works",-1],["I focus on the facts in front of me",1],["I look for the pattern behind the details",-1],["I prefer clear, step by step instructions",1],["I often think about how things could be done differently in future",-1],["I notice details other people miss",1],["I get bored with routine and look for a new angle",-1],["I prefer proven methods to untested ones",1],["I enjoy thinking about ideas that have no immediate use",-1],["I describe things in specifics, not general impressions",1],["I trust a hunch before I can explain it",-1]],
+[["I decide with logic, even if someone will be unhappy",1],["I consider how a decision will affect people before anything else",-1],["I would rather be right than liked",1],["Keeping harmony in the team matters a lot to me",-1],["I find it easy to give blunt feedback",1],["I can tell how others feel without being told",-1],["Fair means the same rules for everyone",1],["Fair means taking each person's circumstances into account",-1],["I can set my feelings aside to make a hard call",1],["I find it hard to deliver bad news to someone",-1],["In an argument, I care most about who has the facts right",1],["I will bend a rule to help someone who is struggling",-1]],
+[["I like to have a plan and stick to it",1],["I like to keep my options open",-1],["I want a decision made so we can move on",1],["I am happy to leave a decision open until more is known",-1],["Unfinished tasks bother me",1],["I am comfortable changing direction at short notice",-1],["I keep lists and work through them",1],["I prefer to work it out as I go",-1],["I finish tasks well before the deadline",1],["I do my best work close to the deadline",-1],["Once something is decided, I do not like it reopened",1],["I see a plan as a starting point that will change",-1]]
 ];
 var Q = [];
-for (var k = 0; k < 8; k++) for (var d = 0; d < 4; d++) Q.push({t:SETS[d][k][0], d:d, s:SETS[d][k][1]});
+for (var k = 0; k < 12; k++) for (var d = 0; d < 4; d++) Q.push({t:SETS[d][k][0], d:d, s:SETS[d][k][1], k:k});
+function qi(dim, k){ return k * 4 + dim; }
+// Pairs of statements that point opposite ways. Strong agreement with both, or strong disagreement with both, counts as a contradiction.
+var OPP = [[qi(0,2),qi(0,7)],[qi(1,8),qi(1,1)],[qi(2,6),qi(2,7)],[qi(3,0),qi(3,7)],[qi(3,8),qi(3,9)],[qi(3,10),qi(3,3)]];
 var HOW = {
 E:"Extraverted: you get energy from people and think out loud. You like to talk an issue through and then act.",
 I:"Introverted: you get energy from quiet focus and think before you speak. You like time to consider, then give a worked answer.",
@@ -117,7 +82,7 @@ S:"Sensing: you trust facts, experience and what is in front of you. You are pra
 N:"Intuitive: you look for patterns and possibilities. You like new ideas and the bigger picture.",
 T:"Thinking: you decide on logic and consistency. You are comfortable giving and getting blunt feedback.",
 F:"Feeling: you decide with people and values in mind. You notice how things land and you protect team harmony.",
-J:"Judging: you like a plan, a list and a finished job. Loose ends bother you.",
+J:"Judging: you like a plan, a decision and a finished job. Loose ends bother you.",
 P:"Perceiving: you like to keep options open and adapt as you go. You are comfortable with change.",
 x:"you draw on both sides and neither is a clear preference. Which one shows depends on the task."
 };
@@ -132,18 +97,24 @@ J:"Give clear decisions and deadlines. Avoid late changes where you can.",
 P:"Give the goal and some freedom in how to get there. Agree check-in points instead of a rigid plan.",
 x:"no fixed preference here, so ask which approach suits them for the job in front of you."
 };
-var PER = 4, PAGES = Q.length / PER;
-function $(id){ return document.getElementById(id); }
-var state = {step:-1, name:"", ans:[]};
+var PER = 6, PAGES = Q.length / PER;
+var state = {step:-1, name:"", consent:false, ans:[], t0:0, seconds:0, saved:false};
 
 function scores(){
   return D.map(function(dim, di){
     var sum = 0;
     Q.forEach(function(q, i){ if (q.d === di && state.ans[i]) sum += (state.ans[i] - 3) * q.s; });
-    var first = Math.round(50 + sum / 16 * 50), isFirst = first >= 50;
-    var even = first === 50;
+    var first = Math.round(50 + sum / 24 * 50), even = first === 50, isFirst = first >= 50;
     return {letter: even ? "x" : (isFirst ? dim[0] : dim[1]), word: even ? "Even" : (isFirst ? dim[2] : dim[3]), pct: isFirst ? first : 100 - first, first:first, dim:dim, even:even};
   });
+}
+function flags(){
+  var contra = 0, counts = [0,0,0,0,0,0];
+  OPP.forEach(function(p){ var a = state.ans[p[0]], b = state.ans[p[1]]; if ((a >= 4 && b >= 4) || (a <= 2 && b <= 2)) contra++; });
+  state.ans.forEach(function(v){ counts[v]++; });
+  var same = Math.max.apply(null, counts) / Q.length;
+  var rushed = state.seconds > 0 && state.seconds < 100;
+  return {contradictions: contra, sameAnswerShare: Math.round(same * 100) / 100, seconds: state.seconds, check: (contra >= 3 || same >= 0.8 || rushed) ? "check" : "ok"};
 }
 function drawPage(){
   var st = state.step, from = st * PER;
@@ -170,36 +141,41 @@ function drawPage(){
   $("next").textContent = st === PAGES - 1 ? "See my result" : "Next";
   $("back").hidden = st === 0;
 }
+function line(x, map){ return x.even ? "Even between " + x.dim[2] + " and " + x.dim[3] + ": " + map.x : map[x.letter]; }
+function summary(r, code){
+  return "Four-letter type result for " + state.name + ": " + code + ". " + r.map(function(x){ return x.even ? x.dim[2] + "/" + x.dim[3] + " even 50%" : x.word + " " + x.pct + "%"; }).join(", ") + ".";
+}
 function drawResult(){
-  var r = scores(), code = r.map(function(x){ return x.letter; }).join("");
+  var r = scores(), code = r.map(function(x){ return x.letter; }).join(""), f = flags();
   $("rCode").textContent = code;
   var close = r.filter(function(x){ return x.pct <= 56; }).map(function(x){ return x.dim[0] + "/" + x.dim[1]; });
   $("rNote").textContent = close.length ? "Close call on " + close.join(" and ") + ". You use both sides there." : "All four preferences are clear.";
   $("rScores").innerHTML = r.map(function(x){
     return '<div class="sc"><div><span>' + x.dim[2] + '</span><b>' + x.word + ' ' + x.pct + '%</b><span>' + x.dim[3] + '</span></div><div class="bar" style="direction:' + (x.letter === x.dim[1] ? 'rtl' : 'ltr') + '"><i style="width:' + x.pct + '%"></i></div></div>';
   }).join("");
-  function line(x, map){ return x.even ? "Even between " + x.dim[2] + " and " + x.dim[3] + ": " + map.x : map[x.letter]; }
   $("rHow").innerHTML = r.map(function(x){ return "<li>" + line(x, HOW) + "</li>"; }).join("");
   $("rWith").innerHTML = r.map(function(x){ return "<li>" + line(x, WITH) + "</li>"; }).join("");
-  $("copy").textContent = "Copy my result";
-  return "Four-letter type result" + (state.name ? " for " + state.name : "") + ": " + code + ". " + r.map(function(x){ return x.even ? x.dim[2] + "/" + x.dim[3] + " even 50%" : x.word + " " + x.pct + "%"; }).join(", ") + ".";
+  $("rCheck").textContent = f.check === "ok" ? "Your answers were consistent." : "Some answers pulled against each other, or the test was finished very quickly. The result is less reliable. Consider taking it again when you have ten quiet minutes.";
+  $("copy").textContent = "Copy my result"; $("copied").textContent = "";
+  if (!state.saved){
+    state.saved = true;
+    var sc = {}; r.forEach(function(x){ sc[x.dim[0]] = x.first; });
+    WS.save({test:"four-letter", version:2, name:state.name, type:code, scores:sc, flags:f, answers:state.ans.slice()}, state.consent);
+  }
+  return summary(r, code);
 }
 function show(){
   var st = state.step;
   $("intro").hidden = st !== -1; $("quiz").hidden = st < 0 || st >= PAGES; $("result").hidden = st < PAGES;
   if (st >= 0 && st < PAGES) drawPage();
-  if (st >= PAGES) drawResult();
+  if (st >= PAGES){ if (!state.seconds) state.seconds = Math.round((Date.now() - state.t0) / 1000); drawResult(); }
   window.scrollTo(0, 0);
 }
-$("start").onclick = function(){ state = {step:0, name:$("name").value.trim(), ans:[]}; show(); };
+WS.wireIntro(function(name, consent){ state = {step:0, name:name, consent:consent, ans:[], t0:Date.now(), seconds:0, saved:false}; show(); });
 $("back").onclick = function(){ state.step -= 1; show(); };
 $("next").onclick = function(){ state.step += 1; show(); };
-$("again").onclick = function(){ state = {step:-1, name:state.name, ans:[]}; show(); };
-$("copy").onclick = function(){
-  var txt = drawResult();
-  function fallback(){ $("copied").textContent = txt; $("copy").textContent = "Select the text below and copy it"; }
-  try { navigator.clipboard.writeText(txt).then(function(){ $("copy").textContent = "Copied"; }, fallback); } catch (e) { fallback(); }
-};
+$("again").onclick = function(){ state.step = -1; show(); };
+$("copy").onclick = function(){ WS.copy(drawResult()); };
 show();
 </script>
 </body>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Saved results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wide">
+  <p class="eyebrow">NQPP working styles</p>
+  <h1 style="font-size:clamp(32px,8vw,44px)">Saved results</h1>
+  <form id="gate" style="display:flex;flex-direction:column;gap:12px;max-width:420px">
+    <div class="field"><label for="key">Passcode</label><input id="key" type="password" autocomplete="current-password"></div>
+    <button class="primary" type="submit">Show results</button>
+  </form>
+  <p class="status" id="msg" role="status" hidden></p>
+  <div id="out" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="csv" type="button">Copy as CSV</button><button class="ghost" id="reload" type="button">Refresh</button></div>
+    <div class="scroll"><table><thead><tr><th>Received</th><th>Name</th><th>Group</th><th>Team</th><th>Test</th><th>Result</th><th>Scores</th><th>Shows / instinct</th><th>Check</th><th>Seconds</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted small" id="count"></p>
+  </div>
+</main>
+<script>
+function $(id){ return document.getElementById(id); }
+var rows = [], key = "";
+function cells(r){
+  var s = r.scores || {}, sc = r.test === "disc" ? "D " + s.D + ", I " + s.I + ", S " + s.S + ", C " + s.C : "E " + s.E + ", S " + s.S + ", T " + s.T + ", J " + s.J;
+  return [(r.receivedAt || "").slice(0,16).replace("T"," "), r.name, r.group, r.team, r.test, r.type, sc, r.test === "disc" ? (r.shows || "") + " / " + (r.instinct || "") : "", (r.flags || {}).check || "", String((r.flags || {}).seconds || "")];
+}
+function draw(){
+  var body = $("rows"); body.textContent = "";
+  rows.forEach(function(r){ var tr = document.createElement("tr"); cells(r).forEach(function(c){ var td = document.createElement("td"); td.textContent = c == null ? "" : c; tr.appendChild(td); }); body.appendChild(tr); });
+  $("count").textContent = rows.length + " saved result" + (rows.length === 1 ? "" : "s") + ". Times are UTC. Four-letter scores are the percentage toward the first letter of each pair.";
+}
+function say(t){ $("msg").hidden = !t; $("msg").textContent = t || ""; }
+function load(){
+  say("Loading…");
+  fetch("/api/results", {headers:{"x-admin-key": key}}).then(function(r){
+    if (r.status === 401) throw new Error("That passcode was not accepted.");
+    if (r.status === 503) throw new Error("Saving is not set up on this site yet.");
+    if (!r.ok) throw new Error("Could not load results. Try again in a minute.");
+    return r.json();
+  }).then(function(j){ rows = j.results || []; $("gate").hidden = true; $("out").hidden = false; say(""); draw(); })
+    .catch(function(e){ say(e.message === "Failed to fetch" ? "This copy of the site cannot load saved results." : e.message); });
+}
+$("gate").addEventListener("submit", function(e){ e.preventDefault(); key = $("key").value; load(); });
+$("reload").onclick = load;
+$("csv").onclick = function(){
+  var head = ["Received","Name","Group","Team","Test","Result","Scores","Shows / instinct","Check","Seconds"];
+  var txt = [head].concat(rows.map(cells)).map(function(line){ return line.map(function(c){ c = String(c == null ? "" : c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g,'""') + '"'; }).join(","); }).join("\n");
+  try { navigator.clipboard.writeText(txt).then(function(){ $("csv").textContent = "Copied"; }, function(){ say("Could not copy. Select the table and copy it."); }); } catch (e) { say("Could not copy. Select the table and copy it."); }
+};
+</script>
+</body>
+</html>
